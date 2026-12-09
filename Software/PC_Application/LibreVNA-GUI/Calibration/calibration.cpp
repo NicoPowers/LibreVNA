@@ -516,7 +516,8 @@ void Calibration::edit(TraceModel *traceModel)
 
     connect(ui->deactivate, &QPushButton::clicked, this, &Calibration::deactivate);
 
-    ui->table->horizontalHeader()->setSectionResizeMode(QHeaderView::ResizeToContents);
+    // Columns are sized in updateMeasurementTable; Interactive lets the user drag them wider.
+    ui->table->horizontalHeader()->setSectionResizeMode(QHeaderView::Interactive);
 
     auto updateTableEditButtons = [=](){
         ui->bDelete->setEnabled(ui->table->currentRow() >= 0);
@@ -546,6 +547,14 @@ void Calibration::edit(TraceModel *traceModel)
             ui->table->setItem(i, 4, new QTableWidgetItem(measurements[i]->getTimestamp().toLocalTime().toString()));
         }
         ui->table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+        // Qt's Windows 11 style pads cells and combo boxes more than their size hints
+        // report, so plain ResizeToContents cut "Open" down to "O...". Size each column
+        // to its contents, then add a margin. The last column stretches to fill.
+        ui->table->resizeColumnsToContents();
+        const int margin = ui->table->fontMetrics().horizontalAdvance("MMMM");
+        for(int col=0;col<ui->table->columnCount()-1;col++) {
+            ui->table->setColumnWidth(col, ui->table->columnWidth(col) + margin);
+        }
         ui->table->selectRow(row);
         updateTableEditButtons();
     };
