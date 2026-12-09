@@ -16,6 +16,7 @@ class MarkerGroup;
 class Marker : public QObject, public Savable
 {
     Q_OBJECT
+    friend class AgentAPI;
 public:
     Marker(MarkerModel *model, int number = 1, Marker *parent = nullptr, QString descr = QString());
     ~Marker();

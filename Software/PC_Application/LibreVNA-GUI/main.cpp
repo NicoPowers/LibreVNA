@@ -1,4 +1,5 @@
 ﻿#include "appwindow.h"
+#include "Agent/agentlog.h"
 #include <QtWidgets/QApplication>
 #ifdef Q_OS_UNIX
 #include <signal.h>
@@ -18,6 +19,7 @@ static void tryExitGracefully(int s) {
 int main(int argc, char *argv[]) {
 
     qSetMessagePattern("%{time process}: [%{type}] %{message}");
+    AgentLogBuffer::instance().installQtHandler();
 
     app = new QApplication(argc, argv);
     QCoreApplication::setOrganizationName("LibreVNA");

@@ -15,6 +15,7 @@ class Calibration : public QObject, public Savable, public SCPINode
 
     friend class LibreCALDialog;
     friend class CalibrationTests;
+    friend class AgentAPI;
 public:
     Calibration();
 

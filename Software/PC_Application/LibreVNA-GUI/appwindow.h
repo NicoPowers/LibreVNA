@@ -33,10 +33,13 @@ class Generator;
 class SpectrumAnalyzer;
 class ModeHandler;
 class Mode;
+class AgentAPI;
+class AgentServer;
 
 class AppWindow : public QMainWindow
 {
     Q_OBJECT
+    friend class AgentAPI;
 public:
     AppWindow(QWidget *parent = nullptr);
     ~AppWindow();
@@ -166,6 +169,7 @@ private:
     std::vector<SCPICommand*> temporaryDeviceCommands;
     std::vector<SCPINode*> temporaryDeviceNodes;
     TCPServer *server;
+    AgentServer *agentServer;
     StreamingServer *streamVNARawData;
     StreamingServer *streamVNACalibratedData;
     StreamingServer *streamVNADeembeddedData;

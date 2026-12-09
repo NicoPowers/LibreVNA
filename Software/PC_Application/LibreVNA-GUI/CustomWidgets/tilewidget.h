@@ -15,6 +15,7 @@ class TileWidget;
 class TileWidget : public QWidget, public Savable
 {
     Q_OBJECT
+    friend class AgentAPI;
 
 public:
     explicit TileWidget(TraceModel &model, QWidget *parent = nullptr);

@@ -17,6 +17,7 @@ class Mode : public QObject, public Savable, public SCPINode
 {
     Q_OBJECT
     friend class ModeHandler;
+    friend class AgentAPI;
 public:
     enum class Type {
         VNA,

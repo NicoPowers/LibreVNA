@@ -106,6 +106,9 @@ public:
     // call whenever a subnode completes an operation
     void someOperationCompleted();
 
+    // Execute a SCPI command line directly and collect responses/errors without disturbing TCPServer clients
+    QStringList executeDirect(const QString &line, QStringList *errors = nullptr);
+
 public slots:
     void input(QString line);
     void process();

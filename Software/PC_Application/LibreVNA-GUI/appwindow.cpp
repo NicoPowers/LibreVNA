@@ -25,6 +25,7 @@
 #include "modewindow.h"
 #include "Device/LibreVNA/librevnausbdriver.h"
 #include "Device/LibreVNA/librevnatcpdriver.h"
+#include "Agent/agentserver.h"
 
 #include <QDockWidget>
 #include <QApplication>
@@ -70,6 +71,7 @@ AppWindow::AppWindow(QWidget *parent)
     , deviceActionGroup(new QActionGroup(this))
     , ui(new Ui::MainWindow)
     , server(nullptr)
+    , agentServer(nullptr)
     , streamVNARawData(nullptr)
     , streamVNACalibratedData(nullptr)
     , streamVNADeembeddedData(nullptr)
@@ -93,6 +95,9 @@ AppWindow::AppWindow(QWidget *parent)
     parser.addOption(QCommandLineOption("cal", "Calibration file to load on startup", "cal"));
     parser.addOption(QCommandLineOption("setup", "Setup file to load on startup", "setup"));
     parser.addOption(QCommandLineOption("reset-preferences", "Resets all preferences to their default values"));
+    parser.addOption(QCommandLineOption("agent-port", "Specify port to listen for Agent JSON-RPC commands (default 19543)", "agent-port"));
+    parser.addOption(QCommandLineOption("agent-host", "Specify host address to bind the Agent JSON-RPC server (default 127.0.0.1)", "agent-host"));
+    parser.addOption(QCommandLineOption("no-agent", "Disables the Agent JSON-RPC server"));
 
     parser.process(QCoreApplication::arguments());
 
@@ -214,10 +219,31 @@ AppWindow::AppWindow(QWidget *parent)
         InformationBox::setGUI(false);
         noGUIset = true;
     }
+
+    if(!parser.isSet("no-agent")) {
+        int agentPort = 19543;
+        if(parser.isSet("agent-port")) {
+            bool okPort = false;
+            int parsedPort = parser.value("agent-port").toInt(&okPort);
+            if(okPort && parsedPort >= 0 && parsedPort <= 65535) {
+                agentPort = parsedPort;
+            }
+        }
+        QHostAddress agentHost(QHostAddress::LocalHost);
+        if(parser.isSet("agent-host")) {
+            QHostAddress parsedHost;
+            if(parsedHost.setAddress(parser.value("agent-host"))) {
+                agentHost = parsedHost;
+            }
+        }
+        agentServer = new AgentServer(this, agentPort, agentHost, this);
+    }
 }
 
 AppWindow::~AppWindow()
 {
+    delete agentServer;
+    agentServer = nullptr;
     StopTCPServer();
     delete ui;
 }

@@ -170,7 +170,10 @@ HEADERS += \
     streamingserver.h \
     tcpserver.h \
     touchstone.h \
-    unit.h
+    unit.h \
+    Agent/agentapi.h \
+    Agent/agentlog.h \
+    Agent/agentserver.h
 
 SOURCES += \
     ../../VNA_embedded/Application/Communication/Protocol.cpp \
@@ -329,7 +332,10 @@ SOURCES += \
     streamingserver.cpp \
     tcpserver.cpp \
     touchstone.cpp \
-    unit.cpp
+    unit.cpp \
+    Agent/agentapi.cpp \
+    Agent/agentlog.cpp \
+    Agent/agentserver.cpp
 
 LIBS += -lusb-1.0
 unix:LIBS += -L/usr/lib/

@@ -231,6 +231,40 @@ void SCPI::process()
     semProcessing.release();
 }
 
+QStringList SCPI::executeDirect(const QString &line, QStringList *errors)
+{
+    QStringList outputs;
+    auto cmds = line.split(";");
+    SCPINode *lastNode = this;
+    for (auto cmd : cmds) {
+        cmd = cmd.trimmed();
+        if (cmd.isEmpty()) {
+            continue;
+        }
+        if (cmd[0] == ':' || cmd[0] == '*') {
+            lastNode = this;
+        }
+        if (cmd[0] == ':') {
+            cmd.remove(0, 1);
+        }
+        auto response = lastNode->parse(cmd, lastNode);
+        if (response == getResultName(Result::Error) ||
+            response == getResultName(Result::QueryError) ||
+            response == getResultName(Result::CmdError)) {
+            setFlag(Flag::CME);
+            if (errors) errors->append(response + ": " + cmd);
+        } else if (response == getResultName(Result::ExecError)) {
+            setFlag(Flag::EXE);
+            if (errors) errors->append(response + ": " + cmd);
+        } else if (response == getResultName(Result::Empty)) {
+            // no output for event commands
+        } else {
+            outputs.append(response);
+        }
+    }
+    return outputs;
+}
+
 void SCPI::someOperationCompleted()
 {
     if(!isOperationPending()) {

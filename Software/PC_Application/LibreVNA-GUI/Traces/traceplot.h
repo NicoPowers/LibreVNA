@@ -15,6 +15,7 @@ class TileWidget;
 class TracePlot : public QWidget, public Savable
 {
     Q_OBJECT
+    friend class AgentAPI;
 public:
     enum class Type {
         SmithChart,

@@ -16,6 +16,7 @@
 class SpectrumAnalyzer : public Mode
 {
     Q_OBJECT
+    friend class AgentAPI;
 public:
     SpectrumAnalyzer(AppWindow *window, QString name = "Spectrum Analyzer");
 

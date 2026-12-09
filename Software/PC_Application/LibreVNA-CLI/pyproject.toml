@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "librevna-cli"
+version = "0.1.0"
+description = "Agent-friendly CLI and Python client for the LibreVNA JSON-RPC Agent API"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+librevna = "librevna_cli.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["librevna_cli*"]

@@ -17,6 +17,7 @@
 class VNA : public Mode
 {
     Q_OBJECT
+    friend class AgentAPI;
 public:   
     VNA(AppWindow *window, QString name = "Vector Network Analyzer");
 

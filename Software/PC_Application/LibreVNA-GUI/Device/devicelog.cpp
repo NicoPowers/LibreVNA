@@ -2,6 +2,7 @@
 
 #include "ui_devicelog.h"
 #include "preferences.h"
+#include "Agent/agentlog.h"
 
 #include <QScrollBar>
 #include <QFileDialog>
@@ -41,15 +42,21 @@ void DeviceLog::addLine(QString line)
     // Use theme dependent color for info messages
     QColor color = QApplication::palette().text().color();
     // Use fixed colors for other log levels
+    QString level = "info";
     if(line.contains(",CRT]")) {
         color = Qt::red;
+        level = "critical";
     } else if(line.contains(",ERR]")) {
         color = QColor(255, 94, 0);
+        level = "error";
     } else if(line.contains(",WRN]")) {
         color = QColor(255, 174, 26);
+        level = "warning";
     } else if(line.contains(",DBG")) {
         color = Qt::gray;
+        level = "debug";
     }
+    AgentLogBuffer::instance().append("device", level, line);
     QTextCharFormat tf;
     tf = ui->text->currentCharFormat();
     tf.setForeground(QBrush(color));
